@@ -33,25 +33,35 @@ Go to [claude.ai](https://claude.ai) and sign up for a free account. You'll use 
 
 ### Step 2 — Install Claude Code
 
-Open your terminal (on Mac: press `Command + Space`, type "Terminal", hit Enter) and run the command for your system:
+Open your terminal and run the command for your system:
 
-**macOS — Option A: One-line installer (easiest)**
+**macOS**
+
+Press `Command + Space`, type "Terminal", hit Enter. Then run:
 
 ```bash
 curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-**macOS — Option B: Homebrew** *(if you already use Homebrew)*
-
-```bash
-brew install --cask claude-code
-```
+*Already use Homebrew? You can also run `brew install --cask claude-code`*
 
 **Linux**
 
+Open a terminal and run:
+
 ```bash
 curl -fsSL https://claude.ai/install.sh | bash
 ```
+
+**Windows**
+
+Press `Windows + X`, choose "Terminal" or "PowerShell", then run:
+
+```powershell
+irm https://claude.ai/install.ps1 | iex
+```
+
+*Already use WinGet? You can also run `winget install Anthropic.ClaudeCode`*
 
 After it finishes, launch Claude Code by typing:
 
@@ -67,10 +77,20 @@ It will open in your terminal and ask you to log in with the Anthropic account y
 
 Claude Code supports custom commands called "slash commands." This skill is one of them. To install it, run these two commands in your terminal:
 
+**macOS / Linux**
+
 ```bash
 mkdir -p ~/.claude/commands
 curl -o ~/.claude/commands/club-agenda.md \
   https://raw.githubusercontent.com/campbell-r-e/ham-club-agenda-skill/main/club-agenda.md
+```
+
+**Windows (PowerShell)**
+
+```powershell
+New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.claude\commands"
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/campbell-r-e/ham-club-agenda-skill/main/club-agenda.md" `
+  -OutFile "$env:USERPROFILE\.claude\commands\club-agenda.md"
 ```
 
 That's it — no other installation needed.
@@ -142,8 +162,11 @@ This restarts the setup wizard so you can update anything.
 If you're comfortable editing YAML files, you can also edit your config directly:
 
 ```bash
-open ~/.claude/ham_club_config.yaml   # Mac (opens in TextEdit)
-nano ~/.claude/ham_club_config.yaml   # Linux (terminal text editor)
+open ~/.claude/ham_club_config.yaml        # Mac (opens in TextEdit)
+nano ~/.claude/ham_club_config.yaml        # Linux (terminal text editor)
+```
+```powershell
+notepad "$env:USERPROFILE\.claude\ham_club_config.yaml"   # Windows
 ```
 
 See [`ham_club_config.example.yaml`](ham_club_config.example.yaml) in this repo for a fully commented example showing every available option.
