@@ -21,46 +21,56 @@ Output options:
 
 ## What You Need First
 
-This skill runs inside **Claude Code** — Anthropic's AI coding assistant that works right in your terminal or IDE. If you've never used Claude Code before, start here:
+This skill runs inside **Claude Code** — Anthropic's AI assistant for your terminal. It's free to get started. If you've never used it before, follow these steps.
 
-### Step 1 — Install Claude Code
+---
 
-Open your terminal and run:
+### Step 1 — Create a Free Anthropic Account
+
+Go to [claude.ai](https://claude.ai) and sign up for a free account. You'll use this to log in to Claude Code.
+
+---
+
+### Step 2 — Install Claude Code
+
+Open your terminal (on Mac: press `Command + Space`, type "Terminal", hit Enter) and run the command for your system:
+
+**macOS — Option A: One-line installer (easiest)**
 
 ```bash
-npm install -g @anthropic/claude-code
+curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-> Don't have Node.js? Download it first from [nodejs.org](https://nodejs.org) — use the LTS version.
+**macOS — Option B: Homebrew** *(if you already use Homebrew)*
 
-Then launch it:
+```bash
+brew install --cask claude-code
+```
+
+**Linux**
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+After it finishes, launch Claude Code by typing:
 
 ```bash
 claude
 ```
 
-You'll be prompted to log in with your Anthropic account. Create a free account at [claude.ai](https://claude.ai) if you don't have one.
+It will open in your terminal and ask you to log in with the Anthropic account you just created.
 
 ---
 
-### Step 2 — Install the Skill
+### Step 3 — Install the Skill
 
-Claude Code looks for custom skills (called "slash commands") in a specific folder. You need to put the skill file there.
-
-**On Mac or Linux:**
+Claude Code supports custom commands called "slash commands." This skill is one of them. To install it, run these two commands in your terminal:
 
 ```bash
 mkdir -p ~/.claude/commands
 curl -o ~/.claude/commands/club-agenda.md \
   https://raw.githubusercontent.com/campbell-r-e/ham-club-agenda-skill/main/club-agenda.md
-```
-
-**On Windows (PowerShell):**
-
-```powershell
-New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.claude\commands"
-Invoke-WebRequest -Uri "https://raw.githubusercontent.com/campbell-r-e/ham-club-agenda-skill/main/club-agenda.md" `
-  -OutFile "$env:USERPROFILE\.claude\commands\club-agenda.md"
 ```
 
 That's it — no other installation needed.
@@ -132,8 +142,8 @@ This restarts the setup wizard so you can update anything.
 If you're comfortable editing YAML files, you can also edit your config directly:
 
 ```bash
-open ~/.claude/ham_club_config.yaml   # Mac
-notepad %USERPROFILE%\.claude\ham_club_config.yaml   # Windows
+open ~/.claude/ham_club_config.yaml   # Mac (opens in TextEdit)
+nano ~/.claude/ham_club_config.yaml   # Linux (terminal text editor)
 ```
 
 See [`ham_club_config.example.yaml`](ham_club_config.example.yaml) in this repo for a fully commented example showing every available option.
