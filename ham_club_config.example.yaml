@@ -1,0 +1,73 @@
+# ham_club_config.example.yaml
+#
+# This is an example config for the /club-agenda Claude skill.
+# Copy this file to ~/.claude/ham_club_config.yaml and fill in your club's info.
+#
+# TIP: You don't have to do this manually — just run /club-agenda in Claude Code
+# and it will walk you through a setup wizard that creates this file for you!
+
+club:
+  name: "Muncie Area Amateur Radio Club"   # Your club's full name
+  callsign: "WB9HXG"                        # Club callsign (repeater or club call)
+  website: "wb9hxg.net"                     # Club website (no https://)
+  logo_url: "https://example.com/logo.png"  # Direct URL to your club logo image
+                                            # Leave as empty string "" for no logo
+  colors:
+    primary: "#1B2A4A"    # Section header background (default: navy)
+    secondary: "#C8A130"  # Accent color for rules and highlights (default: gold)
+
+# --- OFFICER LIST ---
+# Two options: scrape from a webpage ("url") or enter manually ("manual")
+officers:
+  source: "url"   # Change to "manual" if you don't have a public officers page
+
+  # If source is "url": Claude will fetch this page and extract officer info
+  url: "http://wb9hxg.blogspot.com/p/about-maarc.html"
+
+  # If source is "manual": list your officers here (remove the url field above)
+  # list:
+  #   - position: "President"
+  #     name: "Jane Smith"
+  #     callsign: "W9XYZ"
+  #   - position: "Vice President"
+  #     name: "John Doe"
+  #     callsign: "K9ABC"
+  #   - position: "Secretary"
+  #     name: "Pat Jones"
+  #     callsign: "WB9DEF"
+  #   - position: "Treasurer"
+  #     name: "Alex Lee"
+  #     callsign: "KD9GHI"
+
+# Which officer positions give a verbal report at each meeting
+officer_reports:
+  - "Treasurer"
+  - "Trustee"
+  - "President"
+
+# --- COMMITTEES ---
+# List each committee and its members
+committees:
+  - name: "Technical Committee"
+    members: ["Gary W9ABC", "Jim K9DEF"]
+  - name: "Activity Committee"
+    members: ["Hunter KD9XYZ", "Robert W9GHI", "Gary W9ABC", "Dave N9JKL"]
+
+# --- STANDING ANNOUNCEMENTS ---
+# These appear in the "Club Announcements" section every month.
+# Use {callsign} and {website} as placeholders — they'll be filled in automatically.
+announcements:
+  - "Sunday night net on {callsign} repeater — 9:00 PM"
+  - "contestcalendar.com — upcoming contests"
+  - "{website} — club calendar & local net list"
+
+# --- DEFAULT AGENDA ITEMS ---
+# These appear on every agenda. You can add, remove, or change them each month
+# when Claude asks.
+defaults:
+  old_business:
+    - "Field Day Site"
+    - "Ham Radio Open House"
+    - "Repeater Internet Linking"
+  new_business:
+    - "Open Call for New Business"
